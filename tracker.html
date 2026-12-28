@@ -3,62 +3,245 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Regestration Form</title>
+    <title>Student GPA Tracker</title>
     <link rel="stylesheet" href="style.css">
     <style>
-        form{
-            font-weight: bold;
-            padding: 10px;
-        }
-        input{
-            margin-bottom: 20px;
-        }
-        .card{
-            background-color:rgb(232, 232, 183);
-            padding: 25px;
-            margin-top: 25px;
-            border-radius: 12px;
-            box-shadow: 0 2px 10px #0d0d0d;
-            text-align: center;
-        }
         .container{
-            max-width: 800px;
+            max-width: 750px;
             margin: auto;
         }
-        h2{
-            color: black;
+        h1{
+            text-align: center;
+            color: #6a3b26;
         }
+        .container >p{
+            text-align: center;
+            color: #f90000;
+        }
+        .card{
+            background-color:#5b4539ea;
+            padding: 30px;
+            margin-top: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px #000000;
+        }
+        h2{
+            color: #F5E6D3;
+        }
+        .subject-row{
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: #f5e6d3;
+        }
+        input{
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            margin-bottom: 15px;
+            border: 2px solid rgba(0, 0, 0, 0.2);
+            border-radius: 6px;
+            box-sizing: border-box;
+            background-color: #fcf9f5;
+        }
+        .subject-row input{
+            min-width: 0;
+
+        }
+        button{
+            background-color: #4d3a30;
+            color: #f5e6d3;
+            padding: 12px 18px;
+            border-color:#f5e6d3 ;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 5px;
+            font-weight: bold;
+        }
+        button:hover{
+            background-color: rgba(245, 230, 211, 0.12);
+        }
+        h3{
+            color: #117864;
+        }
+        label{
+            color: #F5E6D3;
+        }
+
     </style>
 </head>
 <body>
     <header>
         <nav>
-            <h1>Student Regestration Form</h1>
+            <h2>Projects</h2>
             <ul>
-                    <li><a href="projects.html">Back</a></li>
-                </ul>
+                <li><a href="projects.html">Back</a></li>
+            </ul>
         </nav>
     </header>
     <div class="container">
-    <div class="card">
-        <form>
-            <h2>Student Regestration Form</h2>
-            Your Name: <input type="text">
-            Contact: <input type="text"><br>
-            Father's Name: <input type="text">
-            Contact: <input type="text"><br>
-            Mother's Name: <input type="text">
-            Contact: <input type="text"><br>
-            Course: <input type="text">
-            Subject: <input type="text"><br>
-            Year: <input type="text"><br>
-            Age: <input type="text">
-            Gender: <input type="radio" name="gender"> Male
-                <input type="radio" name="gender"> Female
-                <br>Photo: <input type="file" accept="img">
-                <br><button type="submit" value="submit">Submit</button>
-        </form>
+    <h1>Student GPA Tracker</h1>
+        <p>Track your academic performance and achieve your goals.</p>
+     <!--For SGPA Calculator-->
+        <div class="card">
+            <h2>SGPA Calculator</h2>
+            <form id="gpaform">
+                <div id="subjects">
+                    <div class="subject-row">
+                        Subject<input type="text" class="subject" required>
+                        Credit points<input type="number" class="credits" min="1" required>
+                        Grade Points<input type="number" class="grade" min="0" max="10" step="0.01" required>
+
+                    </div>
+                </div>
+                <button type="button" id="addSubject">
+                    + Add Subject
+                </button>
+                <button type="submit">Calculate SGPA</button>
+            </form>
+            <h3 id="sgparesult"></h3>
+        </div>
+
+        <!--For CGPA Calculator-->
+        <div class="card">
+            <h2>CGPA Calculator</h2>
+            <form id="sgpaform">
+                <div id="semester">
+                    <div class="subject-row">
+                        SGPA <input type="number" class="sgpa" min="0" max="10" step="0.01" required>
+                        credits<input type="number" class="credit" min="1" required>
+                    </div>
+                </div>
+                <button type="button" id="addsemester">
+                    + Add Semester
+                </button>
+                <button type="submit">Calculate CGPA</button>
+            </form>
+            <h3 id="cgparesult"></h3>
+        </div>
+
+        <!--For Target SGPA Calculator-->
+
+        <div class="card">
+            <h2>Target CGPA Calculator</h2>
+            <label>Current CGPA</label>
+            <input type="number" id="currentCGPA" min="0" max="10" step="0.01">
+            <label>Completed Creadits</label>
+            <input type="number" id="CompletedCredits" min="0">
+            <label>Target CGPA</label>
+            <input type="number" id="TargetCGPA" min="0" max="10" step="0.01">
+            <label>Next Semester Creadits</label>
+            <input type="number" id="nextcredits" min="1">
+            <button type="button" id="CalculateTarget">Calculate required SGPA</button>
+            <h3 id="targetresult"></h3>
+        </div>
     </div>
-</div>
+    <script>
+        //For SGPA Calculator 
+        //Adding more subjects 
+        const addSubjectBtn=document.getElementById("addSubject");
+        const subjectContainer=document.getElementById("subjects");
+
+        addSubjectBtn.addEventListener('click',function(){
+            const newRow=document.createElement("div");
+            newRow.className="subject-row";
+            newRow.innerHTML=`
+            Subject<input type="text" class="subject" >
+            Credit Points<input type="number" class="credits" min="1" required>
+            Grade Points<input type="number" class="grade" min"0" max="10" step="0.01" required>
+            `;
+            subjectContainer.appendChild(newRow);
+        });
+
+        //Calculating SGPA
+        const gpaForm=document.getElementById("gpaform");
+        gpaForm.addEventListener("submit",function(event){
+            event.preventDefault(); 
+            const credits=document.querySelectorAll(".credits");
+            const grades=document.querySelectorAll(".grade");
+            let totalCredits=0;
+            let totalpoints=0;
+            for(let i=0;i<credits.length;i++){
+                let credit=Number(credits[i].value);
+                let grade=Number(grades[i].value);
+                totalCredits=totalCredits+credit;
+                totalpoints=totalpoints+(credit*grade);
+            }
+            let sgpa=totalpoints/totalCredits;
+            document.getElementById("sgparesult").innerHTML="Your SGPA is: "+sgpa.toFixed(2);
+        });
+
+        //For Calculating CGPA
+        //For Adding More semesters 
+        const sgpaform=document.getElementById("sgpaform");
+        const addsemester=document.getElementById("addsemester");
+        addsemester.addEventListener("click",function(){
+            const newr=document.createElement("div");
+            newr.className="subject-row";
+            newr.innerHTML=`
+            SGPA<input type="number" class="sgpa" min="0" max="10" step="0.01" required>
+            credits<input type="number" class="credit" min="1" required>
+            `;
+            document.getElementById("semester").appendChild(newr);
+            }
+        );
+        
+        //Calculation of CGPA
+        sgpaform.addEventListener("submit",function(event){
+            event.preventDefault();
+            const sgpa=document.querySelectorAll(".sgpa");
+            const credit=document.querySelectorAll(".credit");
+            let tempcredit=0;
+            let sum=0;
+            for(let i=0;i<sgpa.length;i++){ 
+                let tempsum=Number(sgpa[i].value*credit[i].value)
+                sum=sum+tempsum;
+                tempcredit=tempcredit+Number(credit[i].value);
+            }
+            let cgpa=sum/tempcredit;
+            if(cgpa>10 || cgpa<0){
+                document.getElementById("cgparesult").innerHTML="You enterd invalid inputs."
+                return;
+            } else{
+                document.getElementById("cgparesult").innerHTML="Your CGPA: "+cgpa.toFixed(2);
+            }
+        });
+
+        //For Calculating Target SGPA
+        const CalculateTargetBtn=document.getElementById("CalculateTarget");
+        CalculateTargetBtn.addEventListener("click",function(){
+            let currentCGPA=document.getElementById("currentCGPA").value;
+            let CompletedCredits=document.getElementById("CompletedCredits").value;
+            let TargetCGPA=document.getElementById("TargetCGPA").value;
+            let nextcredits=document.getElementById("nextcredits").value;
+
+            if(currentCGPA=="" || CompletedCredits=="" || TargetCGPA=="" || nextcredits==""){
+                document.getElementById("targetresult").innerHTML="Please fill all feilds";
+                return;
+            }
+            currentCGPA=Number(currentCGPA);
+            CompletedCredits=Number(CompletedCredits);
+            TargetCGPA=Number(TargetCGPA);
+            nextcredits=Number(nextcredits);
+
+            if(currentCGPA<0|| currentCGPA>10 ||
+                CompletedCredits<0 || nextcredits <0 ||
+                TargetCGPA<0 || TargetCGPA>10
+            ){
+                document.getElementById("targetresult").innerHTML="Please enter valid inputs.";
+                return;
+            }
+
+            let requiredSGPA=(TargetCGPA*(CompletedCredits+nextcredits)-(currentCGPA*CompletedCredits))/nextcredits;
+            if(currentCGPA>=TargetCGPA){
+                 document.getElementById("targetresult").innerHTML="You have achieved your goal";
+            } else if(requiredSGPA>10){
+                 document.getElementById("targetresult").innerHTML="You cannot achieve this in one semester";
+            } else{
+                 document.getElementById("targetresult").innerHTML="Required SGPA is: "+requiredSGPA;
+            }
+        });
+        
+    </script>
 </body>
 </html>
