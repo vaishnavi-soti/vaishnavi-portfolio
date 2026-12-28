@@ -51,7 +51,7 @@ Expected Graduation: 2029
 - Frontend Development
 - Data Structures and Algorithms
 - Software Development
-
+**Note:** This portfolio is currently optimized for laptop/desktop screens and is not yet mobile-responsive.
 📫 Connect With Me
 
 - LinkedIn: [My LinkedIn Profile](https://www.linkedin.com/in/vaishnavi-soti-0b2734327/)
