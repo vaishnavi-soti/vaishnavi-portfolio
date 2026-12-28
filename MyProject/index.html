@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Project</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            align-items: start;
+            margin-left: 30px;
+            margin-right: 30px;
+        }
+        .card{
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgb(39, 36, 197);
+            padding: 2px 10px;
+            margin-top: 20px ;
+            max-width: 700px;
+            
+        }
+        h4{
+            color: rgb(44, 44, 181);
+        }
+        p{
+            color: rgba(0, 0, 0, 0.697);
+        }
+        .skills{
+            margin-top: 20px ;
+            background-color: rgb(218, 252, 255);
+            padding: 10px ;
+            border-radius: 20px;
+            box-shadow: 0 2px 10px rgb(39, 36, 197);
+            text-align: center;
+        }
+        .skillscard{
+            background-color: brown;
+            padding: 10px 5px ;
+            margin-top: 5px;
+            width: 100px ;      
+            border-radius: 6px;
+            color: white;
+            text-align: center;
+            box-shadow: 0 2px 10px black;
+            box-sizing: border-box;
+        }
+        .skills-grid{
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            justify-items: center;
+            align-items: center;
+            gap: 15px;
+            
+        }
+        .connect-section{
+            margin-top: 30px;
+        }
+        .connect-grid{
+            display: grid;
+            grid-template-columns: repeat(2,1fr);
+            justify-items: center;
+            align-items: center;
+            gap: 15px;
+        }
+        .connect{
+            background-color: #574135e3;
+            color: aliceblue;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px black;
+            width: 70%;
+            box-sizing: border-box;
+            padding: 15px;
+        }
+        .connect p{
+            color: rgba(240, 248, 255, 0.811);
+        }
+        .connect a{
+            display: inline-block;
+            background-color: #664e42;
+            color: rgb(255, 255, 255);
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            margin-top: 5px;
+            box-shadow: 0 2px 5px beige;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <h2>Home</h2>
+            <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="portfolio.html">Portfolio</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+    </header>
+    <div class="container">
+        <div class="content">
+        <div class="card">
+        <h4>MY JOURNEY</h4>
+            <h3>About</h3>
+            <p>
+                Welcome to the first website I have ever 
+                built—a milestone marking my start in web development.
+            </p>
+            <p>
+                This site reflects my hands-on journey learning HTML, CSS, and JavaScript from scratch, 
+                and serves as a space to share my projects and growing skills.
+            </p>
+        </div>
+        <div class="card">
+            <h3>HOW I BUILT THIS WEBSITE</h3>
+            <p>I developed this website as my first step into 
+                front-end web development, using HTML, CSS, and JavaScript. 
+                I started by creating the basic structure of each webpage 
+                using HTML5, including headers, navigation menus, sections, 
+                and content containers.
+            </p>
+            <p>For styling, I used CSS3 to design the layout, colours, spacing, cards, 
+                and overall appearance. I also created a common external CSS file (style.css) 
+                to maintain a consistent design across all webpages while using internal CSS to 
+                customise individual pages.
+            </p>
+            <p>I used CSS Grid and Flexbox to organise content and align elements, making the 
+                website structured and visually appealing. I also added navigation links to connect 
+                different webpages and make the website easier to explore.
+            </p>
+            <p>Through this project, I gained practical experience in webpage structuring, 
+                styling, layout management, and creating a multi-page website. It represents 
+                the beginning of my journey as a web developer and my interest in learning and 
+                building more interactive projects.
+            </p>
+        </div>
+        </div>
+        <div class="skills">
+            <h2>My Skills</h2>
+            <p>The skills I am currently learning and practising</p>
+            <div class="skills-grid">
+                <div class="skillscard">
+                <h3>HTML</h3>
+            </div>
+            <div class="skillscard">
+                <h3>CSS</h3>
+            </div>
+            <div class="skillscard">
+                <h3>JavaScript</h3>
+            </div>
+            </div>
+            <p>Languages I am learning and practising</p>
+            <div class="skills-grid">
+                <div class="skillscard">
+                <h3>C++</h3>
+            </div>
+            <div class="skillscard">
+            <h3>Python</h3>
+            </div>
+            <div class="skillscard">
+                <h3>C</h3>
+            </div>
+            </div>
+            <h2>connect with me</h2>
+            <div class="connect-grid">
+                <div class="connect">
+                <h3>Leetcode</h3>
+                <p>Explore my problem solving and 
+                    coading practice journey.</p>
+                    <a href="https://leetcode.com/u/Vaishnavi_soti/" target="_blank">
+                        visit leetcode
+                    </a>
+                </div>
+                <div class="connect">
+                    <h3>Linkedin</h3>
+                    <p>Connect with me and explore my professional profile.</p>
+                    <a href="https://www.linkedin.com/feed/" target="_blank">
+                        visit Linkedin
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Personal Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        h2{
+            color: #172554;
+        }
+        p{
+            color:#172554;
+        }
+        img{
+            display:block;
+            margin-inline: auto;
+            border-radius: 50%;
+            object-fit: cover; 
+            width: 180px;
+            height: 180px;
+        }
+        .box{
+            padding: 100px; 
+        }
+        .container{
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            align-items: center;
+            gap: 24px;
+            padding-right:70px ;
+            padding-bottom:32px ;
+            border-bottom: 1px solid black;
+        }
+        .grid{
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+        }
+        h3{
+            font-weight: 40px;
+        }
+        .grade{
+            display: block;
+            color: #172554;
+            padding-top: 15px;
+        }
+        .skills{
+            background-color: #fff8ec;
+            padding: 6px 16px;
+            border-radius: 99px;
+            text-align: center;
+            width: 70px;
+            border: 1px solid #d9c68a;
+        }
+        .languages{
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+        }
+        .certs{
+            list-style: none;
+            padding: 0;
+        }
+        .certs li{
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap:8px;
+            margin-bottom: 12px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <h2>My Portfolio</h2>
+            <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="portfolio.html">Portfolio</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+        </nav>
+    </header>
+    <div class="box">
+            <div class="container">
+                <img src="myimage.png" height="200" width="150">
+                <div class="name">
+                    <h2>Vaishnavi Soti</h2>
+                    <p>Second year B.Tech student in Computer Science 
+                    (Data Science) at Galgotias College of Engineering 
+                    and Technology, Gautam Buddha Nagar.</p>
+                </div>
+            </div>
+            <div class="container">
+                <h2>Education</h2>
+                <div class="grid">
+                    <div class="grade">
+                        <h3>8.00</h3>
+                        <p>Current GPA</p>
+                    </div>
+                    <div class="grade">
+                            <h3>81%</h3>
+                            <p>Grade 12</p>
+                    </div>
+                    <div class="grade">
+                        <h3>89%</h3>
+                        <p>Grade 10</p>
+                    </div>
+                </div>
+            </div>
+            <div class="container">
+                <h2>Skills</h2>
+                <div class="skills-grid">
+                    <h3>Languages</h3>
+                    <div class="languages">
+                        <div class="skills">
+                            <p>C++</p>
+                        </div>
+                        <div class="skills">
+                            <p>C</p>
+                        </div>
+                        <div class="skills">
+                            <p>Python</p>
+                        </div>
+                    </div>
+                    <h3>Tools</h3>
+                    <div class="languages">
+                        <div class="skills">
+                            <p>HTML</p>
+                        </div>
+                        <div class="skills">
+                            <p>CSS</p>
+                        </div>
+                        <div class="skills">
+                            <p>Javascript</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="container">
+                <h2>Certifications</h2>
+                <ul class="certs">
+                    <li>Introduction to C++<span>Simpliearn Skillup</span></li>
+                    <li>Introduction to MS Excel<span>Simpliearn Skillup</span></li>
+                    <li>Advance Python<span>Simpliearn Skillup</span></li>
+                </ul>
+            </div>
+    </div>
+</body>
+</html>

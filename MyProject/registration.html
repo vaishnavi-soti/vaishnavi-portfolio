@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Regestration Form</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        form{
+            font-weight: bold;
+            padding: 10px;
+        }
+        input{
+            margin-bottom: 20px;
+        }
+        .card{
+            background-color:rgb(232, 232, 183);
+            padding: 25px;
+            margin-top: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px #0d0d0d;
+            text-align: center;
+        }
+        .container{
+            max-width: 800px;
+            margin: auto;
+        }
+        h2{
+            color: black;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <h1>Student Regestration Form</h1>
+            <ul>
+                    <li><a href="projects.html">Back</a></li>
+                </ul>
+        </nav>
+    </header>
+    <div class="container">
+    <div class="card">
+        <form>
+            <h2>Student Regestration Form</h2>
+            Your Name: <input type="text">
+            Contact: <input type="text"><br>
+            Father's Name: <input type="text">
+            Contact: <input type="text"><br>
+            Mother's Name: <input type="text">
+            Contact: <input type="text"><br>
+            Course: <input type="text">
+            Subject: <input type="text"><br>
+            Year: <input type="text"><br>
+            Age: <input type="text">
+            Gender: <input type="radio" name="gender"> Male
+                <input type="radio" name="gender"> Female
+                <br>Photo: <input type="file" accept="img">
+                <br><button type="submit" value="submit">Submit</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>
